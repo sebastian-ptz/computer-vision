@@ -2,15 +2,18 @@
 #python3 -m venv computer_vision
 #pip install -r requirements.txt
 
+import logging
 import sys
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s %(name)s [%(levelname)s] %(message)s",
+)
 from PySide6.QtWidgets import QApplication
 from gui import ComputerVisionGUI
 
-left_image_path = "Images/example002L.bmp"
-right_image_path = "Images/example002R.bmp"
-
 if __name__ == "__main__":
     app = QApplication(sys.argv)
-    win = ComputerVisionGUI(left_path=left_image_path, right_path=right_image_path)
+    win = ComputerVisionGUI(images_dir="Images")
     win.show()
     sys.exit(app.exec())
